@@ -1,0 +1,21 @@
+[package]
+name = "telenube"
+version = "0.1.0"
+edition = "2021"
+description = "Convierte el almacenamiento de Telegram en un disco montado en Linux"
+
+[dependencies]
+eframe = { version = "0.29", default-features = false, features = ["glow", "default_fonts", "x11", "wayland"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+dirs = "5"
+image = { version = "0.25", default-features = false, features = ["png"] }
+fuser = { version = "0.15", default-features = false, features = ["abi-7-31"] }
+libc = "0.2"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2

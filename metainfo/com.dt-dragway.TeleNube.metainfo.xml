@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.dt-dragway.TeleNube</id>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <name>TeleNube</name>
+  <summary>Tu disco en Telegram</summary>
+  <description>
+    <p>
+      TeleNube convierte el almacenamiento de tu canal de Telegram en un
+      disco montado en Linux. Guarda y accede a tus archivos como si fuera
+      una carpeta normal del sistema.
+    </p>
+    <p>
+      Características:
+    </p>
+    <ul>
+      <li>Almacenamiento en la nube usando Telegram</li>
+      <li>Montaje FUSE para acceso directo desde el explorador</li>
+      <li>Interfaz en español con cinco vistas</li>
+      <li>Límite de archivos de 16 MB automático</li>
+    </ul>
+    <p>
+      Requiere un bot de Telegram y un canal privado donde el bot sea
+      administrador.
+    </p>
+  </description>
+  <url type="homepage">https://github.com/dt-dragway/TeleDisco-</url>
+  <url type="bugtracker">https://github.com/dt-dragway/TeleDisco-/issues</url>
+  <url type="translation">https://github.com/dt-dragway/TeleDisco-/contribute</url>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/dt-dragway/TeleDisco-/main/shots/home.png</image>
+      <caption>Vista principal - Estado del sistema</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/dt-dragway/TeleDisco-/main/shots/drive.png</image>
+      <caption>Vista Mi unidad - Navegador de archivos</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/dt-dragway/TeleDisco-/main/shots/connect.png</image>
+      <caption>Vista Conexión - Configuración del bot</caption>
+    </screenshot>
+  </screenshots>
+  <languages>
+    <language id="es"/>
+    <language id="en"/>
+  </languages>
+  <provides>
+    <bin>telenube</bin>
+  </provides>
+  <releases>
+    <release version="0.1.0" date="2026-12-04"/>
+  </releases>
+</component>

@@ -1,0 +1,14 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=TeleNube
+GenericName=Telegram Cloud Storage
+Comment=Tu disco virtual en Telegram
+Exec=telenube %U
+Icon=telenube
+Terminal=false
+Categories=Network;FileTools;Utility;
+MimeType=filesystem-directory;
+StartupNotify=true
+Keywords=telegram;cloud;disco;fuse;
+X-GNOME-UsesNotifications=true

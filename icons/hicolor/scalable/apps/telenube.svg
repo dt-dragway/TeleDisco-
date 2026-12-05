@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <rect x="64" y="96" width="384" height="320" rx="24" ry="24" fill="#0B1320"/>
+  <rect x="96" y="128" width="320" height="256" fill="#F4F9FF"/>
+  <circle cx="256" cy="256" r="140" fill="#2AABEE" opacity="0.3"/>
+  <path d="M256 140 L320 400 L192 400 Z" fill="#2AABEE"/>
+  <text x="256" y="340" font-family="Arial, sans-serif" font-size="48" font-weight="bold" fill="#243B57" text-anchor="middle" alignment-baseline="middle">
+    TelegramDisk
+  </text>
+  <text x="256" y="380" font-family="Arial, sans-serif" font-size="20" fill="#526A82" text-anchor="middle" alignment-baseline="middle">
+    telenube
+  </text>
+</svg>
