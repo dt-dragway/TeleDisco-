@@ -14,19 +14,27 @@
 ### 📥 Descarga
 | Sistema | Formato |
 |---------|---------|
+| **AppImage** | `TeleNube-0.1.0-x86_64.AppImage` (5.1MB) |
 | Flatpak | `telenube.flatpak` |
 | Código fuente | `.tar.gz`, `.zip` |
 
 ### 🔧 Instalación
 
 ```bash
-# Flatpak (recomendado)
-flatpak install https://github.com/dt-dragway/TeleDisco-/raw/main/telenube.flatpak
+# 1. AppImage (más simple - arrastra y ejecuta)
+wget https://github.com/dt-dragway/TeleDisco-/raw/main/TeleNube-0.1.0-x86_64.AppImage
+chmod +x TeleNube-0.1.0-x86_64.AppImage
+./TeleNube-0.1.0-x86_64.AppImage
 
-# O descomprimir el código fuente
+# 2. Flatpak (recomendado para distribuciones soportadas)
+flatpak install https://github.com/dt-dragway/TeleDisco-/raw/main/telenube.flatpak
+flatpak run com.dt-dragway.TeleNube
+
+# 3. Desde código fuente
 tar -xzf TeleNube-0.1.0.tar.gz
 cd TeleNube-0.1.0
 cargo build --release
+sudo cp target/release/telenube /usr/local/bin/
 ```
 
 ### 📋 Requisitos
