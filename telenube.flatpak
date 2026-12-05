@@ -2,7 +2,7 @@
 <manifest version="2">
   <app id="com.dt-dragway.TeleNube"
        runtime="org.freedesktop.Platform"
-       runtime-version="22.08"
+       runtime-version="26.08"
        sdk="org.freedesktop.Sdk"
        command="telenube">
     
@@ -28,6 +28,10 @@
       
       <!-- Acceso a archivos del usuario -->
       <arg>--filesystem=home</arg>
+      
+      <!-- Permiso específico para discos externos / Gaming -->
+      <arg>--filesystem=/media/dragwaysk/Gaming/SKDisk</arg>
+      <arg>--filesystem=/media/</arg>
       
       <!-- Permisos necesarios para FUSE -->
       <arg>--device=all</arg>

@@ -122,6 +122,12 @@ pub fn expand_home(path: &str) -> PathBuf {
             return home.join(rest);
         }
     }
+    // Si no empieza con / ni con ~/, asumir que es relativo al home
+    if !path.starts_with('/') && !path.starts_with("~/") {
+        if let Some(home) = dirs::home_dir() {
+            return home.join(path);
+        }
+    }
     PathBuf::from(path)
 }
 

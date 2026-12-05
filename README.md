@@ -175,6 +175,27 @@ TeleDisco-/
 
 ## 🔧 Configuración Avanzada
 
+### Montaje en discos externos o particiones separión (FUSE y `user_allow_other`)
+
+Si quieres montar la unidad en una ruta fuera de tu carpeta personal (por ejemplo `/media/usuario/Gaming/SKDisk` o `/mnt/disco`), FUSE requiere el permiso `user_allow_other`. Sin él, el montaje falla con:
+
+```
+fusermount3: option allow_other only allowed if 'user_allow_other' is set in /etc/fuse.conf
+```
+
+**Solución:**
+1. Edita el archivo de configuración:
+   ```bash
+   sudo nano /etc/fuse.conf
+   ```
+2. Descomenta (quita el `#`) la línea `user_allow_other`.
+3. Guarda y cierra.
+4. Reinicia tu sesión de usuario (cierra sesión y vuelve a entrar).
+
+**Alternativa sin sudo:** usa una ruta dentro de tu carpeta personal, por ejemplo `~/TelegramDisk` o `~/Gaming/SKDisk`, que no requiere este permiso.
+
+> TeleNube detecta automáticamente si la ruta requiere `allow_other` y, si no está habilitado, muestra un mensaje con las opciones disponibles en lugar de un error críptico.
+
 ### Variables de entorno
 
 ```bash

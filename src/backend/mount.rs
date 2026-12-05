@@ -46,6 +46,14 @@ pub fn fuse_note() -> String {
     "FUSE listo para montar.".to_string()
 }
 
+pub fn allow_other_enabled() -> bool {
+    // Verificar si user_allow_other está en /etc/fuse.conf
+    if let Ok(content) = std::fs::read_to_string("/etc/fuse.conf") {
+        return content.lines().any(|line| line == "user_allow_other" || line.starts_with("user_allow_other"));
+    }
+    false
+}
+
 pub fn is_mounted(mount_dir: &Path) -> bool {
     let target = mount_dir.to_string_lossy().to_string();
     match std::fs::read_to_string("/proc/self/mountinfo") {
@@ -125,6 +133,27 @@ pub fn start_mount(cfg: &Config) -> Result<String, String> {
     if !fuse_available() {
         return Err(fuse_note());
     }
+    
+    // Verificar si la ruta requiere allow_other y si está disponible
+    let needs_allow_other = mount_dir.to_string_lossy().contains("/media/") ||
+                           mount_dir.to_string_lossy().starts_with("/mnt/") ||
+                           mount_dir.to_string_lossy().contains("/run/media/");
+    
+    if needs_allow_other && !allow_other_enabled() {
+        let home = dirs::home_dir()
+            .map(|p| p.join("TelegramDisk"))
+            .unwrap_or_else(|| PathBuf::from("TelegramDisk"));
+        return Err(format!(
+            "La ruta '{}' requiere permiso 'user_allow_other' en /etc/fuse.conf.\n\n\
+            Soluciones:\n\
+            1. Edita /etc/fuse.conf y agrega 'user_allow_other' (requiere sudo)\n\
+            2. Usa una ruta en tu home: '{}'\n\
+            3. En Ajustes, cambia la ruta del disco",
+            mount_dir.display(),
+            home.display()
+        ));
+    }
+    
     std::fs::create_dir_all(&mount_dir)
         .map_err(|e| format!("No pude crear la carpeta de montaje: {e}"))?;
     let exe = std::env::current_exe().map_err(|e| format!("No encuentro el programa: {e}"))?;
