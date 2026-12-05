@@ -227,6 +227,11 @@ Límites oficiales de la API: https://core.telegram.org/bots/api#using-the-api
 - **[@BotFather](https://t.me/BotFather)** — Creación de bots
 - **[Telegram Bot API](https://core.telegram.org/bots/api)** — Documentación oficial
 - **[eGUI/eframe](https://github.com/emilk/egui)** — Framework de UI
+- **Autor:** dt-dragway — Creación del proyecto y desarrollo
+
+## 🤝 Agradecimientos
+
+Agradezco a la comunidad de desarrolladores Rust y a los creadores de egui por sus herramientas increíbles que permiten construir aplicaciones de escritorio modernas.
 
 ## 📄 Licencia
 
