@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - ✅ Detección automática de canal desde token del bot
 - ✅ Montaje FUSE de archivos con límites de 16 MB
 - ✅ Índice local de archivos con árbol de directorios
-- ✅ Interface en español con 5 vistas: Inicio, Mi unidad, Conexión, Actividad, Ajustes
+- ✅ Interfaz en español con 5 vistas: Inicio, Mi unidad, Conexión, Actividad, Ajustes
 - ✅ Registro de actividad con timestamps
 - ✅ Modo screenshot para pruebas automatizadas
 - ✅ Soporte Wayland y X11 (egui + glow)
@@ -36,3 +36,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Prototipo de compilación exitosa
 - Estructura básica del proyecto
 - Capturas de pantalla de todas las vistas
+
+---
+
+## [Unreleased]
+
+### Planificado
+- [ ] Modo oscuro personalizable
+- [ ] Soporte para múltiples canales
+- [ ] Compresión automática de archivos antiguos
+- [ ] Notificaciones de actividad
+- [ ] Sincronización bidireccional
