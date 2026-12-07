@@ -4,6 +4,8 @@ Convierte el almacenamiento de un canal de Telegram en un disco montado en Linux
 
 ![Interface principal](shots/home.png)
 
+> **Distribución oficial: AppImage.** TeleNube se distribuye únicamente como AppImage autocontenido. No requiere instalar Rust ni compilar desde el código fuente.
+
 ## 📦 Características
 
 - **Almacenamiento en la nube**: Guarda tus archivos como documentos en tu canal privado de Telegram
@@ -11,6 +13,7 @@ Convierte el almacenamiento de un canal de Telegram en un disco montado en Linux
 - **Interfaz en español**: Cinco vistas cuidadas (Inicio, Mi unidad, Conexión, Actividad, Ajustes)
 - **Límite de archivos**: Manejo automático de partes de 16 MB (límite de la API de Telegram)
 - **Índice local**: Lleva un registro de nombres, carpetas y tamaños
+- **Un solo archivo**: El AppImage incluye todo lo necesario para ejecutarse
 
 ## 🚀 Primer Uso
 
@@ -43,7 +46,7 @@ sudo pacman -S fuse2 curl
 
 ### 4. Configurar TeleNube
 
-1. Ejecuta TeleNube
+1. Ejecuta el AppImage
 2. En la vista **Conexión**:
    - Pega el token del bot
    - Escribe el canal (`-100...` o `@tucanal`)
@@ -57,125 +60,78 @@ El disco aparecerá en la ruta configurada. ¡Como cualquier carpeta normal!
 
 ![Vista de unidad montada](shots/drive.png)
 
-## 📦 Instalación
-
-### Opción 1: Flatpak (Recomendado)
+## 📦 Instalación (AppImage)
 
 ```bash
-# Instalar dependencias
-flatpak install flathub org.freedesktop.Platform
-flatpak install flathub org.freedesktop.Sdk
+# 1. Descargar el AppImage desde el repositorio
+wget https://github.com/dt-dragway/TeleDisco-/raw/main/TeleNube-0.1.0-x86_64.AppImage
 
-# Instalar TeleNube desde el repositorio
-flatpak install https://github.com/dt-dragway/TeleDisco-/raw/main/telenube.flatpak
+# 2. Dar permisos de ejecución
+chmod +x TeleNube-0.1.0-x86_64.AppImage
+
+# 3. Ejecutar
+./TeleNube-0.1.0-x86_64.AppImage
 ```
 
-### Opción 2: Desde código fuente
+> El AppImage es portable: puedes moverlo a cualquier carpeta y ejecutarlo desde ahí. No necesita instalación en el sistema.
+
+## 🔄 Inicio automático en segundo plano
+
+TeleNube incluye un wrapper (`telenube-autostart.sh`) para iniciar la unidad al entrar a la sesión **sin mostrar la ventana**: la aplicación queda corriendo y montando el disco en background.
+
+### Dependencias del wrapper
+
+El wrapper necesita `wmctrl` y `xdotool` para ocultar la ventana:
 
 ```bash
-# Requisitos: Rust + cargo
-git clone https://github.com/dt-dragway/TeleDisco-.git
-cd TeleDisco-
-cargo build --release
-sudo cp target/release/telenube /usr/local/bin/
+# Debian/Ubuntu
+sudo apt install wmctrl xdotool
+
+# Fedora
+sudo dnf install wmctrl xdotool
+
+# Arch Linux
+sudo pacman -S wmctrl xdotool
 ```
 
-### Opción 3: AppImage (Próximamente)
+### Instalación del inicio automático
 
 ```bash
-# Descargar de releases
-wget https://github.com/dt-dragway/TeleDisco-/releases/latest/download/telenube-x86_64.AppImage
-chmod +x telenube-x86_64.AppImage
-./telenube-x86_64.AppImage
+# 1. Descargar el wrapper junto al AppImage
+wget https://raw.githubusercontent.com/dt-dragway/TeleDisco-/main/telenube-autostart.sh
+chmod +x telenube-autostart.sh
+
+# 2. Crear la entrada de autostart del escritorio
+mkdir -p ~/.config/autostart
+cat > ~/.config/autostart/telenube.desktop <<EOF
+[Desktop Entry]
+Type=Application
+Name=TeleNube
+GenericName=Telegram Cloud Storage
+Comment=Montar disco virtual en Telegram al iniciar sesión (segundo plano)
+Exec=$(pwd)/telenube-autostart.sh
+Icon=network-server
+Terminal=false
+X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Delay=5
+Categories=Network;FileTools;Utility;
+StartupNotify=false
+EOF
 ```
 
-## 🛠️ Compilación
-
-### Requisitos
-
-- Rust 1.70+ (usa `rustup` para gestionar versiones)
-- Cargo
-
-### Compilar
+### Uso manual
 
 ```bash
-# Clonar el repositorio
-git clone https://github.com/dt-dragway/TeleDisco-.git
-cd TeleDisco-
+# Inicia TeleNube en segundo plano (usa el AppImage de la misma carpeta)
+./telenube-autostart.sh
 
-# Compilar
-cargo build --release
-
-# Ejecutar
-./target/release/telenube
+# O indica la ruta del AppImage explícitamente
+./telenube-autostart.sh /ruta/a/TeleNube-0.1.0-x86_64.AppImage
 ```
-
-### Opciones de ejecución
-
-```bash
-# Captura de pantalla de una vista específica
-./target/release/telenube --screenshot output.png --view home
-./target/release/telenube --screenshot output.png --view drive
-./target/release/telenube --screenshot output.png --view connect
-./target/release/telenube --screenshot output.png --view log
-./target/release/telenube --screenshot output.png --view settings
-
-# Modo worker para montaje FUSE
-./target/release/telenube --mount-worker
-```
-
-## 📁 Estructura del Proyecto
-
-```
-TeleDisco-/
-├── src/                    # Código fuente Rust
-│   ├── main.rs             # Punto de entrada
-│   ├── app.rs              # Lógica de la aplicación
-│   ├── backend/            # Backend: Telegram, FUSE, índice
-│   │   ├── config.rs
-│   │   ├── index.rs
-│   │   ├── mount.rs
-│   │   ├── telegram.rs
-│   │   ├── worker.rs
-│   │   └── mod.rs
-│   └── ui/                 # Interfaz de usuario (egui)
-│       ├── mod.rs
-│       └── theme.rs
-├── assets/                 # Recursos (fuentes, iconos)
-├── shots/                  # Capturas de pantalla para documentación
-├── icons/                  # Iconos del proyecto
-│   └── hicolor/scalable/apps/telenube.svg
-├── metainfo/               # Metadatos para Flatpak/AppStream
-├── applications/           # Archivos .desktop
-├── Cargo.toml              # Dependencias del proyecto
-├── README.md               # Este archivo
-├── CHANGELOG.md            # Historial de cambios
-├── LICENSE                 # Licencia MIT
-└── telenube.flatpak        # Manifest para Flatpak
-```
-
-## ⚠️ Límites y Consideraciones
-
-### Limitaciones de Telegram
-
-- **No hay cuota fija** de almacenamiento — depende de tu canal
-- **Tamaño máximo de archivo**: 50 MB subida / 20 MB descarga
-- **Partes de 16 MB**: Los archivos se dividen automáticamente
-- **Límite de mensajes**: Posible límite de mensajes en el canal (recomendado: usar canal con mucha capacidad)
-
-### Seguridad
-
-⚠️ **Nunca compartas tu token** de bot. Si lo pierdes, revoca y crea uno nuevo con BotFather.
-
-### Almacenamiento
-
-- Los archivos se guardan **en tu propio canal de Telegram** (tu copia de seguridad)
-- TeleNube solo guarda una **configuración local** (`config.json`) y un **índice** (`index.json`)
-- Para datos críticos, mantén una copia de seguridad adicional
 
 ## 🔧 Configuración Avanzada
 
-### Montaje en discos externos o particiones separión (FUSE y `user_allow_other`)
+### Montaje en discos externos o particiones separadas (FUSE y `user_allow_other`)
 
 Si quieres montar la unidad en una ruta fuera de tu carpeta personal (por ejemplo `/media/usuario/Gaming/SKDisk` o `/mnt/disco`), FUSE requiere el permiso `user_allow_other`. Sin él, el montaje falla con:
 
@@ -221,6 +177,49 @@ La configuración se guarda en `${XDG_CONFIG_HOME}/telenube/config.json` (normal
   "autostart": false
 }
 ```
+
+## 📁 Estructura del Proyecto
+
+```
+TeleDisco-/
+├── src/                    # Código fuente Rust (desarrollo)
+│   ├── main.rs             # Punto de entrada
+│   ├── app.rs              # Lógica de la aplicación
+│   ├── backend/            # Backend: Telegram, FUSE, índice
+│   └── ui/                 # Interfaz de usuario (egui)
+├── assets/                 # Recursos (fuentes, iconos)
+├── shots/                  # Capturas de pantalla para documentación
+├── icons/                  # Iconos del proyecto
+├── applications/           # Archivos .desktop
+├── metainfo/               # Metadatos AppStream
+├── TeleNube-0.1.0-x86_64.AppImage   # Binario distribuible
+├── telenube-autostart.sh   # Inicio en segundo plano
+├── Cargo.toml              # Dependencias (solo para desarrollo)
+├── README.md               # Este archivo
+├── CHANGELOG.md            # Historial de cambios
+└── LICENSE                 # Licencia MIT
+```
+
+> El código fuente se mantiene en el repositorio para desarrollo y auditoría, pero **no es necesario compilarlo** para usar TeleNube: la vía oficial es el AppImage.
+
+## ⚠️ Límites y Consideraciones
+
+### Limitaciones de Telegram
+
+- **No hay cuota fija** de almacenamiento — depende de tu canal
+- **Tamaño máximo de archivo**: 50 MB subida / 20 MB descarga
+- **Partes de 16 MB**: Los archivos se dividen automáticamente
+- **Límite de mensajes**: Posible límite de mensajes en el canal (recomendado: usar canal con mucha capacidad)
+
+### Seguridad
+
+⚠️ **Nunca compartas tu token** de bot. Si lo pierdes, revoca y crea uno nuevo con BotFather.
+
+### Almacenamiento
+
+- Los archivos se guardan **en tu propio canal de Telegram** (tu copia de seguridad)
+- TeleNube solo guarda una **configuración local** (`config.json`) y un **índice** (`index.json`)
+- Para datos críticos, mantén una copia de seguridad adicional
 
 ## 📊 API de Telegram
 

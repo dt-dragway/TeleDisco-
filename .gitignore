@@ -16,7 +16,3 @@ Thumbs.db
 # Config local
 /config.json
 /index.json
-
-# Flatpak build artifacts
-/.flatpak-builder/
-/manifest.json

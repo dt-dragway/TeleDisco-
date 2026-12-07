@@ -4,42 +4,51 @@
 
 ### ✅ Características incluidas
 - Conexión con API de Telegram Bot (getMe, getChat, getFile, sendDocument)
-- Detección automática de canal desde token del bot  
+- Detección automática de canal desde token del bot
 - Montaje FUSE de archivos con límites de 16 MB
 - Índice local de archivos con árbol de directorios
 - Interfaz en español con 5 vistas: Inicio, Mi unidad, Conexión, Actividad, Ajustes
 - Registro de actividad con timestamps
 - Soporte Wayland y X11 (egui + glow)
+- Wrapper de inicio en segundo plano (`telenube-autostart.sh`)
 
 ### 📥 Descarga
+
 | Sistema | Formato |
 |---------|---------|
-| **AppImage** | `TeleNube-0.1.0-x86_64.AppImage` (5.1MB) |
-| Flatpak | `telenube.flatpak` |
-| Código fuente | `.tar.gz`, `.zip` |
+| **Linux x86_64** | `TeleNube-0.1.0-x86_64.AppImage` (5.3 MB) |
+
+> TeleNube se distribuye únicamente como **AppImage**. No se ofrecen paquetes Flatpak ni compilados de código fuente como método de instalación.
 
 ### 🔧 Instalación
 
 ```bash
-# 1. AppImage (más simple - arrastra y ejecuta)
+# 1. Descargar el AppImage
 wget https://github.com/dt-dragway/TeleDisco-/raw/main/TeleNube-0.1.0-x86_64.AppImage
+
+# 2. Dar permisos de ejecución
 chmod +x TeleNube-0.1.0-x86_64.AppImage
+
+# 3. Ejecutar
 ./TeleNube-0.1.0-x86_64.AppImage
+```
 
-# 2. Flatpak (recomendado para distribuciones soportadas)
-flatpak install https://github.com/dt-dragway/TeleDisco-/raw/main/telenube.flatpak
-flatpak run com.dt-dragway.TeleNube
+### 🔄 Inicio automático en segundo plano
 
-# 3. Desde código fuente
-tar -xzf TeleNube-0.1.0.tar.gz
-cd TeleNube-0.1.0
-cargo build --release
-sudo cp target/release/telenube /usr/local/bin/
+```bash
+# Dependencias del wrapper
+sudo apt install wmctrl xdotool
+
+# Descargar el wrapper y ejecutarlo
+wget https://raw.githubusercontent.com/dt-dragway/TeleDisco-/main/telenube-autostart.sh
+chmod +x telenube-autostart.sh
+./telenube-autostart.sh
 ```
 
 ### 📋 Requisitos
 - Linux con FUSE 3 (`sudo apt install fuse3` en Debian/Ubuntu)
 - curl
+- `wmctrl` y `xdotool` (solo para el inicio en segundo plano)
 - Bot de Telegram y canal privado
 
 ### 📖 Documentación
@@ -63,4 +72,4 @@ sudo cp target/release/telenube /usr/local/bin/
 |---------|--------|-------------|
 | v0.1.1 | En desarrollo | Correcciones menores y mejoras de estabilidad |
 | v0.2.0 | Planeado | Nuevas funcionalidades y mejoras UI |
-| v1.0.0 | Futuro | Versión estable definitiva con todas las características
+| v1.0.0 | Futuro | Versión estable definitiva con todas las características |
